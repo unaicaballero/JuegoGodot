@@ -14,6 +14,9 @@ var ground_y := 0.0    # altura del suelo (se toma de la posición inicial en la
 var spin_speed := 0.0  # velocidad de giro en radianes por segundo
 var flipping := false  # true si el salto actual es con frontflip
 var terminado := false  # true si ya murió o ganó
+var apoyo: Area2D = null  # caja pisable sobre la que está de pie (null = suelo normal)
+
+const TOLERANCIA_ATERRIZAJE := 30.0  # píxeles: cuánto puede "hundirse" en la caja y aún contar como aterrizaje
 
 
 func _ready() -> void:
@@ -24,11 +27,59 @@ func _ready() -> void:
 	spin_speed = TAU * FLIPS / air_time
 
 	# Al tocar cualquier otra Area2D (los obstáculos), muere
-	area_entered.connect(func(_otra: Area2D) -> void: morir())
+	area_entered.connect(_al_tocar)
+
+
+# Rectángulo global (en píxeles) que ocupa un CollisionPolygon2D
+func _limites(poligono: CollisionPolygon2D) -> Rect2:
+	var t := poligono.global_transform
+	var pts := poligono.polygon
+	var r := Rect2(t * pts[0], Vector2.ZERO)
+	for p in pts:
+		r = r.expand(t * p)
+	return r
+
+
+func _al_tocar(otra: Area2D) -> void:
+	if otra.is_in_group("pisable") and velocity_y >= 0.0:
+		var yo := _limites($CollisionPolygon2D)
+		var caja := _limites(otra.get_node("CollisionPolygon2D"))
+		# Si los pies están justo a la altura de la parte de arriba de la caja: aterriza
+		if yo.end.y - caja.position.y <= TOLERANCIA_ATERRIZAJE:
+			_aterrizar_en(otra)
+			return
+	morir()  # choque lateral, por debajo, o cualquier otro obstáculo
+
+
+func _aterrizar_en(caja_area: Area2D) -> void:
+	apoyo = caja_area
+	rotation = 0.0
+	flipping = false
+	velocity_y = 0.0
+	position.y = _altura_sobre(caja_area)
+
+
+# Valor de position.y con el que los pies quedan justo encima de la caja (jugador sin girar)
+func _altura_sobre(caja_area: Area2D) -> float:
+	var caja := _limites(caja_area.get_node("CollisionPolygon2D"))
+	var pts: PackedVector2Array = $CollisionPolygon2D.polygon
+	var max_y := -INF
+	for p in pts:
+		max_y = maxf(max_y, p.y)
+	return caja.position.y - max_y * global_scale.y
 
 
 func _process(delta: float) -> void:
-	var on_ground := position.y >= ground_y
+	# Altura del "suelo" bajo el jugador: el suelo normal o la parte de arriba de una caja
+	var suelo_y := ground_y
+	if apoyo != null:
+		var caja := _limites(apoyo.get_node("CollisionPolygon2D"))
+		var yo := _limites($CollisionPolygon2D)
+		if yo.position.x < caja.end.x:
+			suelo_y = _altura_sobre(apoyo)
+		else:
+			apoyo = null  # ya pasó el borde de la caja: cae al suelo
+	var on_ground := position.y >= suelo_y
 
 	# Espacio: salto normal. Flecha arriba: salto con frontflip. Solo desde el suelo
 	if on_ground:
@@ -47,12 +98,12 @@ func _process(delta: float) -> void:
 	position.y += velocity_y * delta
 
 	# En el aire y solo si es salto con flecha: girar (la colisión gira con él)
-	if flipping and position.y < ground_y:
+	if flipping and position.y < suelo_y:
 		rotation += spin_speed * delta
 
 	# Al tocar el suelo, se queda ahí y se endereza
-	if position.y >= ground_y:
-		position.y = ground_y
+	if position.y >= suelo_y:
+		position.y = suelo_y
 		velocity_y = 0.0
 		rotation = 0.0
 		flipping = false

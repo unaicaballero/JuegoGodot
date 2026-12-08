@@ -1,10 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" uid="uid://cfkjo2k31gnoj" path="res://assets/sprites/caja.png" id="1_tex"]
+[ext_resource type="Script" path="res://scenes/levels/caja.gd" id="2_script"]
 
 [node name="Caja" type="Sprite2D"]
 scale = Vector2(0.14609369, 0.15083715)
 texture = ExtResource("1_tex")
+script = ExtResource("2_script")
 
 [node name="Area2D" type="Area2D" parent="."]
 collision_mask = 0

@@ -68,6 +68,7 @@ position = Vector2(566, 573)
 
 [node name="obstaculo2" parent="Obstaculos" unique_id=1604746967 instance=ExtResource("15_caja")]
 position = Vector2(937, 564.96)
+pisable = true
 
 [node name="obstaculo3" parent="Obstaculos" unique_id=1281996339 instance=ExtResource("16_pinchos")]
 position = Vector2(1402.25, 557.3)
