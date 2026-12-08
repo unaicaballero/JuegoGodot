@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://cfkjo2k31gnoj" path="res://assets/sprites/caja.png" id="1_tex"]
+
+[node name="Caja" type="Sprite2D"]
+scale = Vector2(0.14609369, 0.15083715)
+texture = ExtResource("1_tex")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
+polygon = PackedVector2Array(-206.1, -206.1, 205.2, -206.1, 206.1, 206.1, -206.1, 206.1)

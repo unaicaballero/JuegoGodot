@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dafgciop4bqp6"]
+
+[ext_resource type="Texture2D" uid="uid://c1goc13swc13c" path="res://assets/sprites/parallax-mountain-bg.png" id="1_ilj35"]
+[ext_resource type="Texture2D" uid="uid://cyi1xeybrbdy8" path="res://assets/sprites/parallax-mountain-mountains.png" id="2_6n6bg"]
+[ext_resource type="Texture2D" uid="uid://ct1bvwwtnbx7v" path="res://assets/sprites/parallax-mountain-foreground-trees.png" id="3_4k7al"]
+
+[node name="Prueba" type="Node2D" unique_id=1158142219]
+position = Vector2(20, -387)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1506552133]
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=964753124]
+position = Vector2(-17.000072, -94.12504)
+scale = Vector2(7.007354, 5.976563)
+texture = ExtResource("1_ilj35")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=2056435438]
+position = Vector2(-17.99993, -72.999985)
+scale = Vector2(3.5073535, 5.65)
+texture = ExtResource("2_6n6bg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=386767855]
+position = Vector2(-19.500011, -67.000015)
+scale = Vector2(3.5091913, 5.600001)
+texture = ExtResource("3_4k7al")

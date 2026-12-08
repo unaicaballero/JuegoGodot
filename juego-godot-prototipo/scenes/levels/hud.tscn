@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://uk6vbu24jdkg" path="res://assets/sprites/New Piskel.png" id="2_esq"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Panel" type="VBoxContainer" parent="."]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 480.0
+offset_bottom = 130.0
+theme_override_constants/separation = 6
+
+[node name="Intentos" type="Label" parent="Panel"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Intento 1"
+
+[node name="Fila" type="HBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Pista" type="Control" parent="Panel/Fila"]
+custom_minimum_size = Vector2(360, 58)
+layout_mode = 2
+
+[node name="Esqueleto" type="TextureRect" parent="Panel/Fila/Pista"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_esq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Contador" type="Label" parent="Panel/Fila"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "0 / 0"
+
+[node name="Controles" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = 100.0
+grow_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+text = "CONTROLES
+Espacio: salto normal
+Flecha arriba: frontflip"
+horizontal_alignment = 2
